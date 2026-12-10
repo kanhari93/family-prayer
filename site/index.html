@@ -1211,7 +1211,7 @@ const METRE={LM:"L.M.",CM:"C.M.",SM:"S.M.","87":"8.7.8.7","87i":"8.7.8.7 iambic"
 function officeHymn(k,ev){
   const h=WR.HY[k]; if(!h) return "";
   const id="hy"+(hid++); const n=h.st.length;
-  const show = h.st.map((_,i)=>i);   // first verses and the doxology
+  const show = n<=4 ? h.st.map((_,i)=>i) : [0,1,2,n-1];   // first verses and the doxology
   const line=l=>`<span class="l">${esc(l)}</span>`;
   return `<div class="hymn"><div class="hh"><span class="t">Office Hymn</span><span class="tn">Tune: ${esc(TUNE_NAME[h.tune]||"")} (${METRE[h.m]||""})</span></div>
 <p style="margin:4px 0 0;font-size:20px">${esc(h.st[0][0].replace(/[,;:!]$/,""))}</p><p class="by">${h.eh?`${esc(h.la)}; tr. ${esc(h.tr)} · <i>English Hymnal</i> ${h.eh}`:"From the breviary hymn of the day, in the English of the Divinum Officium"}</p>
